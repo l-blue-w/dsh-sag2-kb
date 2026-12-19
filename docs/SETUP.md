@@ -134,6 +134,6 @@ stdout 每行一个回复：
 
 ## 9. 更新、备份与卸载
 
-- 更新插件：`dsh plugin --profile <profile> remove dsh-sag2-kb` 再 `add github:liuwei1019/dsh-sag2-kb`，重启。
+- 更新插件：`dsh plugin --profile <profile> remove dsh-sag2-kb` 再 `add github:l-blue-w/dsh-sag2-kb`，重启。
 - 备份：整个 `<home>/data/`（`sag.db`、`libraries.json`、`sessions.json`）。
 - 卸载插件不会删运行时/模型/数据；不需要时自己删 `<home>`。

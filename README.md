@@ -23,10 +23,10 @@ DeepSeek Harness 插件：用一个设置页管理**本地 SAG2 知识库**，�
 
 ```powershell
 # ① 安装插件（先完全退出 DSH，含系统托盘）
-dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-kb
+dsh plugin --profile <profile> add github:l-blue-w/dsh-sag2-kb
 
 # ② 搭建 SAG2 运行时（只需联网这一次：建 .venv、装依赖、下载模型 ~1.1 GB）
-git clone https://github.com/liuwei1019/dsh-sag2-kb.git
+git clone https://github.com/l-blue-w/dsh-sag2-kb.git
 cd dsh-sag2-kb
 python backend/bootstrap.py
 
@@ -39,7 +39,7 @@ python backend/bootstrap.py
 
 `<profile>` 是你的 DSH profile 名：Desktop 默认是 `desktop`，Web / CLI 默认是 `web`。
 不想用命令行，也可以在 DSH 界面操作：**Plugins（插件）→ Add plugin**，填
-`github:liuwei1019/dsh-sag2-kb` 安装并启用。②③ 的先后顺序无所谓：插件每次请求都会重新探测运行时。
+`github:l-blue-w/dsh-sag2-kb` 安装并启用。②③ 的先后顺序无所谓：插件每次请求都会重新探测运行时。
 
 ## 安装与运行环境
 
@@ -47,13 +47,13 @@ python backend/bootstrap.py
 
 ```powershell
 # CLI（<profile> 用你的 profile 名，Desktop 一般是 desktop）
-dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-kb
+dsh plugin --profile <profile> add github:l-blue-w/dsh-sag2-kb
 
 # 或从本地克隆安装
 dsh plugin --profile <profile> add file:<你的本地克隆路径>
 ```
 
-也可以在 DSH 的 **Plugins → Add plugin** 里填 `github:liuwei1019/dsh-sag2-kb`（Host 会先读 spec，确认后安装）。
+也可以在 DSH 的 **Plugins → Add plugin** 里填 `github:l-blue-w/dsh-sag2-kb`（Host 会先读 spec，确认后安装）。
 插件是纯 JavaScript（无 npm 依赖、无构建脚本），数据面由 Python 运行时负责。
 
 ### 2. 搭建 SAG2 运行时
@@ -203,7 +203,7 @@ python backend/bootstrap.py --check   # 运行时体检
 
 ## 许可
 
-[MIT](./LICENSE) © 2026 liuwei1019。
+[MIT](./LICENSE) © 2026 l-blue-w。
 
 `backend/vendor/sag2/` 是第三方 SAG-Benchmark 脚本（MIT，Copyright (c) 2026 Zleap Team，
 上游 `Zleap-AI/SAG-Benchmark`，LICENSE 随附）；其余依赖与模型的许可见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。

@@ -2,13 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.2] - 2026-12-19
+
+### Changed
+
+- Repository links, package metadata and the copyright line now use the GitHub account `l-blue-w`
+  (the account was renamed on GitHub).
+
 ## [1.1.1] - 2026-12-19
 
 ### Changed
 
 - Renamed the project to **dsh-sag2-kb**: package name, plugin entry id (`sag2-kb`), HTTP route prefix
   `/sag2-kb`, browser UI data attributes, tests, docs and install commands.
-- GitHub repository is now `liuwei1019/dsh-sag2-kb` (GitHub redirects the previous URL).
+- GitHub repository is now `l-blue-w/dsh-sag2-kb` (GitHub redirects the previous URL).
 
 ## [1.1.0] - 2026-12-19
 

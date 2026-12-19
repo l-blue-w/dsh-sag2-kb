@@ -1,6 +1,6 @@
 {
   "name": "dsh-sag2-kb",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "DeepSeek Harness plugin: browse and manage local SAG2 knowledge bases, import files by drag-and-drop, scope libraries per conversation, and search with six sag2_* Host tools.",
   "keywords": [
     "deepseek-harness",
@@ -12,15 +12,15 @@
     "retrieval",
     "cordis"
   ],
-  "author": "liuwei1019",
+  "author": "l-blue-w",
   "license": "MIT",
-  "homepage": "https://github.com/liuwei1019/dsh-sag2-kb#readme",
+  "homepage": "https://github.com/l-blue-w/dsh-sag2-kb#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liuwei1019/dsh-sag2-kb.git"
+    "url": "git+https://github.com/l-blue-w/dsh-sag2-kb.git"
   },
   "bugs": {
-    "url": "https://github.com/liuwei1019/dsh-sag2-kb/issues"
+    "url": "https://github.com/l-blue-w/dsh-sag2-kb/issues"
   },
   "type": "module",
   "main": "lib/index.js",

@@ -11,15 +11,15 @@ const read = (file) => readFileSync(path.join(root, file), 'utf8')
 describe('package manifest', () => {
   it('has the expected identity, version and exports', () => {
     assert.equal(manifest.name, 'dsh-sag2-kb')
-    assert.equal(manifest.version, '1.1.1')
+    assert.equal(manifest.version, '1.1.2')
     assert.equal(manifest.type, 'module')
-    assert.equal(manifest.author, 'liuwei1019')
+    assert.equal(manifest.author, 'l-blue-w')
     assert.equal(manifest.license, 'MIT')
     assert.equal(manifest.main, 'lib/index.js')
     assert.equal(manifest.exports['.'], './lib/index.js')
     assert.equal(manifest.exports['./client'], './lib/client.js')
-    assert.match(manifest.repository.url, /liuwei1019\/dsh-sag2-kb/)
-    assert.match(manifest.homepage, /liuwei1019\/dsh-sag2-kb/)
+    assert.match(manifest.repository.url, /l-blue-w\/dsh-sag2-kb/)
+    assert.match(manifest.homepage, /l-blue-w\/dsh-sag2-kb/)
   })
 
   it('lists every runtime file in files[] and each one exists on disk', () => {
@@ -55,7 +55,7 @@ describe('package manifest', () => {
 
   it('keeps the project licence to its author and records the third-party vendor', () => {
     const licence = read('LICENSE')
-    assert.match(licence, /Copyright \(c\) 2026 liuwei1019/)
+    assert.match(licence, /Copyright \(c\) 2026 l-blue-w/)
     assert.equal((licence.match(/Copyright/g) || []).length, 1)
     assert.match(read('backend/vendor/sag2/LICENSE'), /Zleap Team/)
     assert.match(read('THIRD_PARTY_NOTICES.md'), /Zleap Team/)
