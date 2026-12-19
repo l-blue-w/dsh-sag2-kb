@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.1] - 2026-12-19
+
+### Changed
+
+- Renamed the project to **dsh-sag2-kb**: package name, plugin entry id (`sag2-kb`), HTTP route prefix
+  `/sag2-kb`, browser UI data attributes, tests, docs and install commands.
+- GitHub repository is now `liuwei1019/dsh-sag2-kb` (GitHub redirects the previous URL).
+
 ## [1.1.0] - 2026-12-19
 
 First release. The plugin layer is a new implementation: Host routes and tools (`lib/index.js`),
@@ -9,7 +17,7 @@ browser UI (`lib/client.js`), Python bridge/worker (`backend/`), bootstrap and t
 
 ### Features
 
-- Settings section **SAG2 知识库** (`settings.section`, id `sag2-manager`): library chips with
+- Settings section **SAG2 知识库** (`settings.section`, id `sag2-kb`): library chips with
   document/chunk counts, creating a library that persists in `<home>/data/libraries.json`, the
   document list for the selected library, drag-and-drop or multi-file picker import with per-file
   progress, and inline-confirmed deletion of a document or a library.

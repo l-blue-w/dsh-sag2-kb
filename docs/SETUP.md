@@ -19,8 +19,8 @@
 
 默认 home：
 
-- Windows：`%LOCALAPPDATA%\dsh-sag2-manager`
-- macOS / Linux：`~/.local/share/dsh-sag2-manager`
+- Windows：`%LOCALAPPDATA%\dsh-sag2-kb`
+- macOS / Linux：`~/.local/share/dsh-sag2-kb`
 
 用 `--home <dir>` 可改。插件在 `README`「插件如何找到运行时」列出的顺序里探测，
 第一个有 `.venv` Python 的目录生效；`config.sag2Home` 一旦设置就只认它。
@@ -61,8 +61,8 @@ python backend/bootstrap.py [--home DIR] [--cuda cu129] [--check]
 profile 的 `cordis.patch.yml` 中给插件行加：
 
 ```yaml
-- id: sag2-manager
-  name: dsh-sag2-manager
+- id: sag2-kb
+  name: dsh-sag2-kb
   config:
     sag2Home: 'C:\sag2'
 ```
@@ -108,13 +108,13 @@ stdout 每行一个回复：
 
 | 方法 | 路径 | 请求 | 响应 |
 | --- | --- | --- | --- |
-| GET | `/sag2-manager/state` | — | `{ok,dbPath,libraries:[{name,documents,chunks}],documents:[{sourceId,title,library,chunks}]}` |
-| POST | `/sag2-manager/import?library=&name=` | 文件原始字节（application/octet-stream） | `{ok,library,title,chunks,converter,sourceId,replaced}` |
-| POST | `/sag2-manager/libraries` | `{name}` | `{ok,name,created}` |
-| POST | `/sag2-manager/libraries/delete` | `{name}` | `{ok,library,deleted}` |
-| POST | `/sag2-manager/documents/delete` | `{library,sourceId}` | `{ok,deleted,library,sourceId}` |
-| GET | `/sag2-manager/session?sessionId=` | — | `{ok,libraries,selected,inherited}` |
-| POST | `/sag2-manager/session` | `{sessionId,libraries:[names]}` | `{ok,selected,inherited:false}` |
+| GET | `/sag2-kb/state` | — | `{ok,dbPath,libraries:[{name,documents,chunks}],documents:[{sourceId,title,library,chunks}]}` |
+| POST | `/sag2-kb/import?library=&name=` | 文件原始字节（application/octet-stream） | `{ok,library,title,chunks,converter,sourceId,replaced}` |
+| POST | `/sag2-kb/libraries` | `{name}` | `{ok,name,created}` |
+| POST | `/sag2-kb/libraries/delete` | `{name}` | `{ok,library,deleted}` |
+| POST | `/sag2-kb/documents/delete` | `{library,sourceId}` | `{ok,deleted,library,sourceId}` |
+| GET | `/sag2-kb/session?sessionId=` | — | `{ok,libraries,selected,inherited}` |
+| POST | `/sag2-kb/session` | `{sessionId,libraries:[names]}` | `{ok,selected,inherited:false}` |
 
 错误统一 `{ok:false,error}`；用户输入/校验问题 HTTP 400，服务器问题 500。路由走 DSH 默认登录态。
 `/session` 的 `libraries` 只保留当前存在的分区名；空数组是合法选择。
@@ -128,12 +128,12 @@ stdout 每行一个回复：
 | `SAG2 后端已退出（退出码 1）` | 看消息末尾 stderr 提示。常见：venv 里缺包 → 在 runtime 里 `<venv python> -m pip install -r backend/requirements.txt`；`torch` 未装 / CUDA 不匹配 |
 | `.pdf` 导入报 `markitdown produced no text` | 扫描版 PDF 没有文字层，不支持 |
 | `.pptx` / `.xls` 报缺模块 | `markitdown` 的 extras 没装：`<venv python> -m pip install -r backend/requirements.txt` |
-| 设置里没有「SAG2 知识库」 | 确认 profile 的 `dsh.profile.bundles` 含 `dsh-sag2-manager`，并完全退出 DSH（含托盘）后重启；改完插件文件后也一样要重启 |
+| 设置里没有「SAG2 知识库」 | 确认 profile 的 `dsh.profile.bundles` 含 `dsh-sag2-kb`，并完全退出 DSH（含托盘）后重启；改完插件文件后也一样要重启 |
 | worker 起不来但页面正常 | state 已回退到 `backend/snapshot.py`；其它操作仍需要 worker，查 Python 路径/依赖 |
 | 想换模型/数据库位置 | 设 `SAG2_MODEL_DIR` / `SAG2_DB`（DSH 进程环境），或把权重放进 `<home>/models/qwen3-reranker-0.6b` |
 
 ## 9. 更新、备份与卸载
 
-- 更新插件：`dsh plugin --profile <profile> remove dsh-sag2-manager` 再 `add github:liuwei1019/dsh-sag2-manager`，重启。
+- 更新插件：`dsh plugin --profile <profile> remove dsh-sag2-kb` 再 `add github:liuwei1019/dsh-sag2-kb`，重启。
 - 备份：整个 `<home>/data/`（`sag.db`、`libraries.json`、`sessions.json`）。
 - 卸载插件不会删运行时/模型/数据；不需要时自己删 `<home>`。

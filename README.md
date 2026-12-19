@@ -1,4 +1,4 @@
-# dsh-sag2-manager
+# dsh-sag2-kb
 
 DeepSeek Harness 插件：用一个设置页管理**本地 SAG2 知识库**，在对话里按会话选择检索范围，并向模型提供六个 `sag2_*` 工具。
 
@@ -23,15 +23,15 @@ DeepSeek Harness 插件：用一个设置页管理**本地 SAG2 知识库**，�
 
 ```powershell
 # ① 安装插件（先完全退出 DSH，含系统托盘）
-dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-manager
+dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-kb
 
 # ② 搭建 SAG2 运行时（只需联网这一次：建 .venv、装依赖、下载模型 ~1.1 GB）
-git clone https://github.com/liuwei1019/dsh-sag2-manager.git
-cd dsh-sag2-manager
+git clone https://github.com/liuwei1019/dsh-sag2-kb.git
+cd dsh-sag2-kb
 python backend/bootstrap.py
 
 # ③ 如果用了 --home 把运行时装到别处，就在 profile 的 cordis.patch.yml 里
-#    给 sag2-manager 行加 config.sag2Home: '<那个目录>'（默认位置会自动发现，无需配置）
+#    给 sag2-kb 行加 config.sag2Home: '<那个目录>'（默认位置会自动发现，无需配置）
 
 # ④ 完全重启 DSH → 设置里出现「SAG2 知识库」→ 拖文件入库
 #    然后在对话里说：用 SAG2 搜一下“你的问题”
@@ -39,7 +39,7 @@ python backend/bootstrap.py
 
 `<profile>` 是你的 DSH profile 名：Desktop 默认是 `desktop`，Web / CLI 默认是 `web`。
 不想用命令行，也可以在 DSH 界面操作：**Plugins（插件）→ Add plugin**，填
-`github:liuwei1019/dsh-sag2-manager` 安装并启用。②③ 的先后顺序无所谓：插件每次请求都会重新探测运行时。
+`github:liuwei1019/dsh-sag2-kb` 安装并启用。②③ 的先后顺序无所谓：插件每次请求都会重新探测运行时。
 
 ## 安装与运行环境
 
@@ -47,13 +47,13 @@ python backend/bootstrap.py
 
 ```powershell
 # CLI（<profile> 用你的 profile 名，Desktop 一般是 desktop）
-dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-manager
+dsh plugin --profile <profile> add github:liuwei1019/dsh-sag2-kb
 
 # 或从本地克隆安装
 dsh plugin --profile <profile> add file:<你的本地克隆路径>
 ```
 
-也可以在 DSH 的 **Plugins → Add plugin** 里填 `github:liuwei1019/dsh-sag2-manager`（Host 会先读 spec，确认后安装）。
+也可以在 DSH 的 **Plugins → Add plugin** 里填 `github:liuwei1019/dsh-sag2-kb`（Host 会先读 spec，确认后安装）。
 插件是纯 JavaScript（无 npm 依赖、无构建脚本），数据面由 Python 运行时负责。
 
 ### 2. 搭建 SAG2 运行时
@@ -69,8 +69,8 @@ python backend/bootstrap.py --home C:\sag2  # 把运行时装到指定目录
 
 默认的运行时目录是平台用户数据目录：
 
-- Windows：`%LOCALAPPDATA%\dsh-sag2-manager`
-- macOS / Linux：`~/.local/share/dsh-sag2-manager`
+- Windows：`%LOCALAPPDATA%\dsh-sag2-kb`
+- macOS / Linux：`~/.local/share/dsh-sag2-kb`
 
 <home> 的布局：
 
@@ -106,15 +106,15 @@ python -m venv <home>\.venv
 | 2 | 环境变量 `SAG2_HOME` |
 | 3 | bootstrap 的默认目录（见上） |
 | 4 | 插件包内的 `runtime/` |
-| 5 | 插件包往上两级的 `sag2/`（如 `…/spaces/plugins/dsh-sag2-manager` → `…/spaces/sag2`） |
+| 5 | 插件包往上两级的 `sag2/`（如 `…/spaces/plugins/dsh-sag2-kb` → `…/spaces/sag2`） |
 | 6 | 插件包往上两级的 `Harness-spaces/sag2/` |
 | 7 | `~/Harness-spaces/sag2` |
 
 固定路径：在 profile 的 `cordis.patch.yml` 里给插件行加配置：
 
 ```yaml
-- id: sag2-manager
-  name: dsh-sag2-manager
+- id: sag2-kb
+  name: dsh-sag2-kb
   config:
     sag2Home: 'C:\sag2'
 ```
@@ -179,8 +179,8 @@ Windows 下路径斜杠两种都行（`C:/sag2`）。
 - 数据格式是纯 JSON + SQLite 文件，可直接备份 `data/` 目录；软删除的文档行仍留在库里，`sag.db` 不会自动缩小。
 - worker 协议：stdin/stdout 每行一个 JSON（`{"id": n, "op": "...", "args": {...}}` → `{"id": n, "ok": true, "result": ...}`）。
   不传 `SAG2_HOME` 时默认使用本包目录；环境变量 `SAG2_DB` / `SAG2_MODEL_DIR` / `SAG2_CACHE_DIR` / `SAG2_DEVICE` / `SAG2_BATCH_SIZE` 可覆盖对应路径与设备。
-- 设置页路由：`GET /sag2-manager/state`、`POST /sag2-manager/import?library=&name=`、`POST /sag2-manager/libraries`、
-  `POST /sag2-manager/libraries/delete`、`POST /sag2-manager/documents/delete`、`GET|POST /sag2-manager/session`。
+- 设置页路由：`GET /sag2-kb/state`、`POST /sag2-kb/import?library=&name=`、`POST /sag2-kb/libraries`、
+  `POST /sag2-kb/libraries/delete`、`POST /sag2-kb/documents/delete`、`GET|POST /sag2-kb/session`。
 
 ## 已知限制
 

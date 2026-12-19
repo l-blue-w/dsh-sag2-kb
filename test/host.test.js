@@ -13,12 +13,12 @@ import {
 } from '../lib/index.js'
 
 const ROUTES = [
-  '/sag2-manager/documents/delete',
-  '/sag2-manager/import',
-  '/sag2-manager/libraries',
-  '/sag2-manager/libraries/delete',
-  '/sag2-manager/session',
-  '/sag2-manager/state',
+  '/sag2-kb/documents/delete',
+  '/sag2-kb/import',
+  '/sag2-kb/libraries',
+  '/sag2-kb/libraries/delete',
+  '/sag2-kb/session',
+  '/sag2-kb/state',
 ].sort()
 
 async function makeServer(config) {
@@ -105,12 +105,12 @@ test('state route explains a missing runtime and rejects non-GET', async () => {
   const dir = await tempDir('sag2-no-venv-')
   const s = await makeServer({ sag2Home: dir })
   try {
-    const res = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/state`)
+    const res = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/state`)
     const data = await res.json()
     assert.equal(res.status, 400)
     assert.equal(data.ok, false)
     assert.match(data.error, /找不到本地 SAG2 的 Python/)
-    const post = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/state`, { method: 'POST' })
+    const post = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/state`, { method: 'POST' })
     assert.equal(post.status, 405)
   } finally {
     await stop(s)
@@ -122,7 +122,7 @@ test('import rejects unsupported extensions, empty bodies and bad library names'
   const dir = await tempDir('sag2-upload-')
   const s = await makeServer({ sag2Home: dir })
   try {
-    const base = `http://127.0.0.1:${s.port}/sag2-manager/import`
+    const base = `http://127.0.0.1:${s.port}/sag2-kb/import`
     const bad = await fetch(`${base}?library=lib&name=a.exe`, { method: 'POST', body: 'x' })
     assert.equal(bad.status, 400)
     assert.match((await bad.json()).error, /不支持的文件类型/)
@@ -143,7 +143,7 @@ test('POST /libraries registers a name once and state reads it back from the reg
   const dir = await homeWithFakeVenv()
   const s = await makeServer({ sag2Home: dir })
   try {
-    const post = (name) => fetch(`http://127.0.0.1:${s.port}/sag2-manager/libraries`, {
+    const post = (name) => fetch(`http://127.0.0.1:${s.port}/sag2-kb/libraries`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name }),
@@ -165,7 +165,7 @@ test('libraries route rejects invalid names, bodies and other methods', async ()
   const dir = await homeWithFakeVenv()
   const s = await makeServer({ sag2Home: dir })
   try {
-    const url = `http://127.0.0.1:${s.port}/sag2-manager/libraries`
+    const url = `http://127.0.0.1:${s.port}/sag2-kb/libraries`
     const post = (body) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body })
     assert.equal((await post(JSON.stringify({ name: 'a/b' }))).status, 400)
     assert.equal((await post(JSON.stringify({ name: '' }))).status, 400)
@@ -183,9 +183,9 @@ test('session route validates ids and bodies; selection helpers persist the empt
   const s = await makeServer({ sag2Home: dir })
   const sessionId = 'session-11111111-2222-3333-4444-555555555555'
   try {
-    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-manager/session?sessionId=bad id`)).status, 400)
-    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-manager/session`, { method: 'PUT' })).status, 405)
-    const bad = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/session`, {
+    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-kb/session?sessionId=bad id`)).status, 400)
+    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-kb/session`, { method: 'PUT' })).status, 405)
+    const bad = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/session`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ sessionId, libraries: '合同' }),
@@ -214,17 +214,17 @@ test('delete routes reject non-POST and malformed bodies without a runtime', asy
   const dir = await tempDir('sag2-delete-')
   const s = await makeServer({ sag2Home: dir })
   try {
-    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-manager/documents/delete`)).status, 405)
-    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-manager/libraries/delete`)).status, 405)
+    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-kb/documents/delete`)).status, 405)
+    assert.equal((await fetch(`http://127.0.0.1:${s.port}/sag2-kb/libraries/delete`)).status, 405)
     const post = (url, body) => fetch(`http://127.0.0.1:${s.port}${url}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
     })
-    assert.equal((await post('/sag2-manager/documents/delete', { library: '', sourceId: 'x' })).status, 400)
-    assert.equal((await post('/sag2-manager/documents/delete', { library: 'lib', sourceId: '' })).status, 400)
-    assert.equal((await post('/sag2-manager/libraries/delete', { name: 'a/b' })).status, 400)
-    assert.equal((await post('/sag2-manager/libraries/delete', { name: '' })).status, 400)
+    assert.equal((await post('/sag2-kb/documents/delete', { library: '', sourceId: 'x' })).status, 400)
+    assert.equal((await post('/sag2-kb/documents/delete', { library: 'lib', sourceId: '' })).status, 400)
+    assert.equal((await post('/sag2-kb/libraries/delete', { name: 'a/b' })).status, 400)
+    assert.equal((await post('/sag2-kb/libraries/delete', { name: '' })).status, 400)
   } finally {
     await stop(s)
     await rm(dir, { recursive: true, force: true })
@@ -310,14 +310,14 @@ test('state and import are served by the resident worker', { skip: posixOnly }, 
   const dir = await homeWithScriptedPython(false)
   const s = await makeServer({ sag2Home: dir })
   try {
-    const register = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/libraries`, {
+    const register = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/libraries`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: '登记库' }),
     })
     assert.equal(register.status, 200)
 
-    const state = await (await fetch(`http://127.0.0.1:${s.port}/sag2-manager/state`)).json()
+    const state = await (await fetch(`http://127.0.0.1:${s.port}/sag2-kb/state`)).json()
     assert.equal(state.ok, true)
     assert.deepEqual(state.libraries.map((row) => row.name), ['db-docs', '登记库'])
     assert.equal(state.libraries.find((row) => row.name === '登记库').documents, 0)
@@ -325,7 +325,7 @@ test('state and import are served by the resident worker', { skip: posixOnly }, 
     assert.equal(await exists(path.join(dir, '.worker-used')), true)
     assert.equal(await exists(path.join(dir, '.snapshot-used')), false)
 
-    const upload = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/import?library=${encodeURIComponent('合同')}&name=doc.md`, {
+    const upload = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/import?library=${encodeURIComponent('合同')}&name=doc.md`, {
       method: 'POST',
       body: '# hello',
     })
@@ -346,7 +346,7 @@ test('state falls back to the one-shot snapshot when the worker cannot start', {
   const dir = await homeWithScriptedPython(true)
   const s = await makeServer({ sag2Home: dir })
   try {
-    const res = await fetch(`http://127.0.0.1:${s.port}/sag2-manager/state`)
+    const res = await fetch(`http://127.0.0.1:${s.port}/sag2-kb/state`)
     const state = await res.json()
     assert.equal(res.status, 200)
     assert.equal(state.ok, true)

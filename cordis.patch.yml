@@ -1,12 +1,12 @@
 # Mounts the SAG2 knowledge-base manager bundle.
-# Its Host half registers the routes under /sag2-manager and six sag2_* tools;
+# Its Host half registers the routes under /sag2-kb and six sag2_* tools;
 # its browser half adds the "SAG2 知识库" settings section and the knowledge-scope
 # button in the composer tool row.
 # Optional config.sag2Home pins the SAG2 runtime directory; when omitted the
 # host probes SAG2_HOME, the bootstrap default directory and a few conventional
 # locations (see README).
 - insert:
-    - id: sag2-manager
-      name: 'dsh-sag2-manager'
+    - id: sag2-kb
+      name: 'dsh-sag2-kb'
       # config:
       #   sag2Home: 'C:\sag2'

@@ -58,7 +58,7 @@ function registered() {
 
 describe('browser half', () => {
   it('loads itself under the package name', () => {
-    assert.equal(loadClient().id, 'dsh-sag2-manager')
+    assert.equal(loadClient().id, 'dsh-sag2-kb')
   })
 
   it('registers the settings section and the composer scope button', () => {
@@ -68,7 +68,7 @@ describe('browser half', () => {
     const picker = records.find((entry) => entry.options.name === 'conversation.input.left')
     assert.ok(section, 'settings section missing')
     assert.ok(picker, 'composer scope button missing')
-    assert.equal(section.options.id, 'sag2-manager')
+    assert.equal(section.options.id, 'sag2-kb')
     assert.equal(section.options.order, 60)
     assert.equal(section.options.label(), 'SAG2 知识库')
     assert.equal(typeof section.component, 'function')
@@ -83,7 +83,7 @@ describe('browser half', () => {
     const tree = section.component({})
     assert.equal(tree.type, 'div')
     assert.equal(tree.props.className, 'kb')
-    assert.equal(tree.props['data-sag2-manager'], true)
+    assert.equal(tree.props['data-sag2-kb'], true)
     const text = collectText(tree).join(' ')
     assert.match(text, /SAG2 知识库/)
     assert.match(text, /分区/)
@@ -106,6 +106,6 @@ describe('browser half', () => {
     assert.equal(appended.length, 1)
     assert.match(appended[0].textContent, /--dsw-alias-label-primary/)
     assert.match(appended[0].textContent, /prefers-reduced-motion/)
-    assert.equal(appended[0].attrs['data-plugin'], 'dsh-sag2-manager')
+    assert.equal(appended[0].attrs['data-plugin'], 'dsh-sag2-kb')
   })
 })

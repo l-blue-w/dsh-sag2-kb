@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare the local SAG2 runtime that the dsh-sag2-manager plugin drives.
+"""Prepare the local SAG2 runtime that the dsh-sag2-kb plugin drives.
 
-What it sets up under <home> (default: %LOCALAPPDATA%/dsh-sag2-manager on
-Windows, ~/.local/share/dsh-sag2-manager elsewhere):
+What it sets up under <home> (default: %LOCALAPPDATA%/dsh-sag2-kb on
+Windows, ~/.local/share/dsh-sag2-kb elsewhere):
 
     .venv/                        Python 3.11+ virtual environment
     models/qwen3-reranker-0.6b/   Qwen3-Reranker-0.6B weights (~1.1 GB)
@@ -35,8 +35,8 @@ MIN_PYTHON = (3, 11)
 def default_home() -> Path:
     if os.name == "nt":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        return Path(base) / "dsh-sag2-manager"
-    return Path.home() / ".local" / "share" / "dsh-sag2-manager"
+        return Path(base) / "dsh-sag2-kb"
+    return Path.home() / ".local" / "share" / "dsh-sag2-kb"
 
 
 def venv_python(home: Path) -> Path:

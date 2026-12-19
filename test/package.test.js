@@ -10,16 +10,16 @@ const read = (file) => readFileSync(path.join(root, file), 'utf8')
 
 describe('package manifest', () => {
   it('has the expected identity, version and exports', () => {
-    assert.equal(manifest.name, 'dsh-sag2-manager')
-    assert.equal(manifest.version, '1.1.0')
+    assert.equal(manifest.name, 'dsh-sag2-kb')
+    assert.equal(manifest.version, '1.1.1')
     assert.equal(manifest.type, 'module')
     assert.equal(manifest.author, 'liuwei1019')
     assert.equal(manifest.license, 'MIT')
     assert.equal(manifest.main, 'lib/index.js')
     assert.equal(manifest.exports['.'], './lib/index.js')
     assert.equal(manifest.exports['./client'], './lib/client.js')
-    assert.match(manifest.repository.url, /liuwei1019\/dsh-sag2-manager/)
-    assert.match(manifest.homepage, /liuwei1019\/dsh-sag2-manager/)
+    assert.match(manifest.repository.url, /liuwei1019\/dsh-sag2-kb/)
+    assert.match(manifest.homepage, /liuwei1019\/dsh-sag2-kb/)
   })
 
   it('lists every runtime file in files[] and each one exists on disk', () => {
@@ -43,13 +43,13 @@ describe('package manifest', () => {
     assert.equal(manifest.dsh.client.platform, 'web')
     assert.deepEqual(manifest.dsh.client.inject, ['@deepseek-ai/dsh-client-ui-settings'])
     const patch = read('cordis.patch.yml')
-    assert.match(patch, /name: 'dsh-sag2-manager'/)
-    assert.match(patch, /id: sag2-manager/)
+    assert.match(patch, /name: 'dsh-sag2-kb'/)
+    assert.match(patch, /id: sag2-kb/)
   })
 
   it('registers the browser module under the package name', () => {
     const client = read('lib/client.js')
-    assert.match(client, /id: 'dsh-sag2-manager'/)
+    assert.match(client, /id: 'dsh-sag2-kb'/)
     assert.doesNotMatch(client, /@local\//)
   })
 
