@@ -1,0 +1,69 @@
+{
+  "name": "dsh-sag2-manager",
+  "version": "1.1.0",
+  "description": "DeepSeek Harness plugin: browse and manage local SAG2 knowledge bases, import files by drag-and-drop, scope libraries per conversation, and search with six sag2_* Host tools.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "sag2",
+    "knowledge-base",
+    "rag",
+    "retrieval",
+    "cordis"
+  ],
+  "author": "liuwei1019",
+  "license": "MIT",
+  "homepage": "https://github.com/liuwei1019/dsh-sag2-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuwei1019/dsh-sag2-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/liuwei1019/dsh-sag2-manager/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "backend/bridge.py",
+    "backend/store.py",
+    "backend/worker.py",
+    "backend/snapshot.py",
+    "backend/bootstrap.py",
+    "backend/requirements.txt",
+    "backend/vendor",
+    "docs",
+    "assets",
+    "cordis.patch.yml",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check test/host.test.js && node --check test/client.test.js && node --check test/package.test.js",
+    "setup:sag2": "python backend/bootstrap.py"
+  }
+}

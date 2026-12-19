@@ -1,0 +1,13 @@
+# Python packages installed into the SAG2 runtime .venv by bootstrap.py
+#
+# Retrieval engine (SQLite FTS5 + BM25 + multi-hop)
+zleap-sag2==0.4.0
+
+# Document conversion for PDF / Word / Excel / PowerPoint / CSV imports
+markitdown[pdf,docx,xlsx,xls,pptx]==0.1.10
+
+# Local reranker: Qwen3-Reranker-0.6B via transformers
+torch>=2.6,<3
+transformers==5.27.1
+accelerate==1.16.0
+safetensors==0.8.0
